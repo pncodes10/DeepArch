@@ -91,7 +91,7 @@ export class AuthService {
 
     const hashedPassword = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
     // Update user password via Prisma directly since we don't have an updatePassword repo method
-    const prisma = await import('../../utils/db.js').then(m => m.default);
+    const prisma = await import('../utils/db.js').then(m => m.default);
     await prisma.user.update({
       where: { id: user.id },
       data: { password: hashedPassword },
